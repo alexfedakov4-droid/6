@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Messenger</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ЧАТЫ -->
+<div id="chatScreen" class="screen active">
+  <div class="top-bar"><h2>Чаты</h2></div>
+  <div id="chatList" class="chat-list"></div>
+</div>
+
+<!-- КОНТАКТЫ -->
+<div id="contactsScreen" class="screen">
+  <div class="top-bar">
+    <h2>Контакты</h2>
+    <button onclick="addContact()">＋</button>
+  </div>
+  <div id="contactsList" class="chat-list"></div>
+</div>
+
+<!-- НАСТРОЙКИ -->
+<div id="settingsScreen" class="screen">
+  <div class="top-bar"><h2>Настройки</h2></div>
+
+  <div class="settings">
+
+    <div class="setting-block">
+      <h3>🎨 Внешний вид</h3>
+
+      <div class="row">
+        <span>Тема</span>
+        <select onchange="setTheme(this.value)">
+          <option value="dark">Тёмная</option>
+          <option value="light">Светлая</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <span>Размер шрифта</span>
+        <select onchange="setFont(this.value)">
+          <option value="14">Маленький</option>
+          <option value="16" selected>Средний</option>
+          <option value="18">Большой</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <span>Анимации</span>
+        <input type="checkbox" checked onchange="toggleAnim(this.checked)">
+      </div>
+    </div>
+
+    <div class="setting-block">
+      <h3>🔔 Уведомления</h3>
+
+      <div class="row"><span>Звук</span><input type="checkbox" checked></div>
+      <div class="row"><span>Вибрация</span><input type="checkbox"></div>
+      <div class="row"><span>Всплывающие</span><input type="checkbox" checked></div>
+    </div>
+
+    <div class="setting-block">
+      <h3>🔒 Конфиденциальность</h3>
+
+      <div class="row"><span>Онлайн статус</span><input type="checkbox" checked></div>
+      <div class="row"><span>Прочтение сообщений</span><input type="checkbox" checked></div>
+
+      <div class="row">
+        <span>Последний визит</span>
+        <select>
+          <option>Все</option>
+          <option>Контакты</option>
+          <option>Никто</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="setting-block">
+      <h3>🛡 Безопасность</h3>
+
+      <div class="row">
+        <span>PIN-код</span>
+        <input type="password" placeholder="****">
+      </div>
+
+      <div class="row">
+        <span>Автоблокировка</span>
+        <select>
+          <option>Никогда</option>
+          <option>1 мин</option>
+          <option>5 мин</option>
+          <option>15 мин</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="setting-block">
+      <h3>🧹 Хранилище</h3>
+      <button onclick="clearCache()">Очистить кэш</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ПРОФИЛЬ -->
+<div id="profileScreen" class="screen">
+  <div class="top-bar"><h2>Профиль</h2></div>
+  <div class="center">
+    <img id="avatar" class="avatar">
+    <input id="nameInput" placeholder="Ваше имя">
+    <input type="file" onchange="changeAvatar(event)">
+    <button onclick="saveProfile()">Сохранить</button>
+  </div>
+</div>
+
+<!-- ДИАЛОГ -->
+<div id="dialogScreen" class="screen">
+  <div class="chat-top">
+    <button onclick="showChats()">←</button>
+    <span id="chatTitle"></span>
+  </div>
+  <div id="messages" class="messages"></div>
+  <div class="chat-input">
+  <button id="recordBtn">🎤</button>
+  <input id="messageInput" placeholder="Сообщение...">
+  <button id="sendBtn">➤</button>
+</div>
+
+</div>
+
+<!-- НИЖНЕЕ МЕНЮ -->
+<div class="bottom-nav">
+  <button onclick="switchScreen('chat')">💬<span>Чаты</span></button>
+  <button onclick="switchScreen('contacts')">👥<span>Контакты</span></button>
+  <button onclick="switchScreen('settings')">⚙<span>Настройки</span></button>
+  <button onclick="switchScreen('profile')">👤<span>Профиль</span></button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+
